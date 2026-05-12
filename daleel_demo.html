@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daleel · دليل — UAE Verified Professional Services Marketplace</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --navy:#0B1630;--navy2:#112040;--navy3:#1a2f55;
+  --gold:#C4A43A;--gold2:#E8C456;--gold3:#F5D87A;
+  --text:#F0EDE6;--text2:#A8A090;--text3:#6B6358;
+  --border:rgba(196,164,58,0.2);--border2:rgba(196,164,58,0.4);
+  --card:rgba(255,255,255,0.04);--card2:rgba(255,255,255,0.08);
+}
+html{scroll-behavior:smooth}
+body{background:var(--navy);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh;overflow-x:hidden}
+
+/* ── SHOWCASE HERO ── */
+.showcase-hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px 24px;position:relative;overflow:hidden}
+.showcase-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 70% at 50% 0%,rgba(196,164,58,0.09),transparent);pointer-events:none}
+.showcase-hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:200px;background:linear-gradient(transparent,var(--navy));pointer-events:none}
+
+.hero-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(196,164,58,0.1);border:0.5px solid var(--border2);border-radius:20px;padding:6px 16px;font-size:12px;color:var(--gold);margin-bottom:32px;letter-spacing:1px;animation:fadeUp 0.8s ease forwards}
+.hero-brand{font-family:'Playfair Display',serif;font-size:clamp(56px,10vw,100px);font-weight:700;color:var(--gold);line-height:1;animation:fadeUp 0.9s 0.1s ease both}
+.hero-brand-ar{font-family:'Playfair Display',serif;font-size:clamp(28px,5vw,48px);color:var(--gold2);direction:rtl;margin-top:8px;animation:fadeUp 1s 0.2s ease both}
+.hero-tagline{font-family:'Playfair Display',serif;font-size:clamp(18px,3vw,28px);font-style:italic;color:var(--text2);margin:20px 0 12px;animation:fadeUp 1s 0.3s ease both}
+.hero-sub{font-size:clamp(14px,2vw,16px);color:var(--text3);max-width:480px;line-height:1.7;margin-bottom:48px;animation:fadeUp 1s 0.4s ease both}
+.hero-divider{width:80px;height:1.5px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:0 auto 48px;animation:fadeUp 1s 0.5s ease both}
+.scroll-cta{font-size:13px;color:var(--text3);display:flex;flex-direction:column;align-items:center;gap:8px;animation:fadeUp 1s 0.6s ease both;position:relative;z-index:1}
+.scroll-arrow{width:24px;height:24px;border-right:1.5px solid var(--gold);border-bottom:1.5px solid var(--gold);transform:rotate(45deg);animation:bounce 2s infinite}
+
+/* ── STATS BAND ── */
+.stats-band{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:0.5px solid var(--border);border-bottom:0.5px solid var(--border)}
+.stat-item{padding:32px 24px;text-align:center;border-right:0.5px solid var(--border)}
+.stat-item:last-child{border-right:none}
+.stat-num{font-family:'Playfair Display',serif;font-size:36px;font-weight:700;color:var(--gold);display:block}
+.stat-label{font-size:12px;color:var(--text2);margin-top:4px}
+.stat-sub{font-size:11px;color:var(--text3);direction:rtl;display:block;margin-top:2px}
+
+/* ── FEATURES ── */
+.features-section{padding:80px 24px;max-width:960px;margin:0 auto}
+.section-header{text-align:center;margin-bottom:56px}
+.section-label{font-size:11px;color:var(--gold);letter-spacing:2px;text-transform:uppercase;margin-bottom:12px}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(28px,4vw,40px);font-weight:600}
+.section-sub{font-size:15px;color:var(--text2);margin-top:12px;max-width:500px;margin-left:auto;margin-right:auto;line-height:1.7}
+.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.feature-card{background:var(--card);border:0.5px solid var(--border);border-radius:14px;padding:28px;transition:all 0.3s;position:relative;overflow:hidden}
+.feature-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:0;transition:opacity 0.3s}
+.feature-card:hover{background:var(--card2);border-color:var(--border2);transform:translateY(-4px)}
+.feature-card:hover::before{opacity:1}
+.feature-icon{font-size:28px;margin-bottom:16px;display:block}
+.feature-num{font-family:'Playfair Display',serif;font-size:48px;font-weight:700;color:rgba(196,164,58,0.12);position:absolute;top:16px;right:20px}
+.feature-title{font-family:'Playfair Display',serif;font-size:17px;font-weight:600;margin-bottom:8px;color:var(--gold)}
+.feature-title-ar{font-size:12px;color:var(--text3);direction:rtl;display:block;margin-bottom:10px}
+.feature-desc{font-size:13px;color:var(--text2);line-height:1.7}
+.feature-law{font-size:10px;color:var(--text3);margin-top:12px;padding-top:10px;border-top:0.5px solid var(--border)}
+
+/* ── DEMO SECTION ── */
+.demo-section{padding:0 24px 80px;max-width:960px;margin:0 auto}
+.demo-frame{background:var(--navy2);border:0.5px solid var(--border);border-radius:20px;overflow:hidden;box-shadow:0 0 80px rgba(196,164,58,0.06)}
+.demo-topbar{background:var(--navy3);padding:14px 20px;display:flex;align-items:center;gap:12px;border-bottom:0.5px solid var(--border)}
+.demo-dots{display:flex;gap:6px}
+.demo-dot{width:10px;height:10px;border-radius:50%}
+.demo-url{flex:1;background:rgba(255,255,255,0.05);border:0.5px solid var(--border);border-radius:6px;padding:5px 12px;font-size:11px;color:var(--text3);text-align:center}
+.demo-inner{padding:0}
+
+/* ── APP STYLES ── */
+.screen{display:none;animation:fadeIn 0.5s ease forwards}
+.screen.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.5}}
+@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+@keyframes bounce{0%,100%{transform:rotate(45deg) translate(0,0)}50%{transform:rotate(45deg) translate(4px,4px)}}
+
+.nav{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;border-bottom:0.5px solid var(--border);background:rgba(11,22,48,0.98)}
+.logo{display:flex;align-items:center;gap:9px}
+.logo-mark{width:32px;height:32px;background:linear-gradient(135deg,var(--gold),var(--gold2));border-radius:7px;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:700;font-size:15px;color:var(--navy)}
+.logo-en{font-family:'Playfair Display',serif;font-size:17px;font-weight:600;color:var(--gold)}
+.logo-ar{font-size:11px;color:var(--text2)}
+.nav-pill{background:var(--card);border:0.5px solid var(--border);border-radius:20px;padding:5px 12px;font-size:11px;color:var(--text2);display:flex;align-items:center;gap:5px}
+.nav-dot{width:5px;height:5px;background:var(--gold);border-radius:50%;animation:pulse 2s infinite}
+
+.app-hero{padding:52px 24px 40px;text-align:center;position:relative;overflow:hidden}
+.app-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(196,164,58,0.07),transparent);pointer-events:none}
+.app-tag{display:inline-flex;align-items:center;gap:7px;background:rgba(196,164,58,0.1);border:0.5px solid var(--border2);border-radius:20px;padding:5px 13px;font-size:11px;color:var(--gold);margin-bottom:20px;letter-spacing:0.8px}
+.app-title{font-family:'Playfair Display',serif;font-size:40px;font-weight:700;line-height:1.15;margin-bottom:12px}
+.app-title span{color:var(--gold)}
+.app-sub{font-size:14px;color:var(--text2);max-width:380px;margin:0 auto 28px;line-height:1.7}
+.app-sub .ar{font-size:12px;color:var(--text3);display:block;margin-top:4px;direction:rtl}
+.app-btns{display:flex;gap:9px;justify-content:center;flex-wrap:wrap}
+.btn-p{background:var(--gold);color:var(--navy);border:none;border-radius:7px;padding:12px 22px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;cursor:pointer;transition:all 0.2s}
+.btn-p:hover{background:var(--gold2);transform:translateY(-1px)}
+.btn-s{background:transparent;color:var(--gold);border:0.5px solid var(--border2);border-radius:7px;padding:12px 22px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;cursor:pointer;transition:all 0.2s}
+.btn-s:hover{background:var(--card)}
+
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:0 24px 32px}
+.sc{background:var(--card);border:0.5px solid var(--border);border-radius:10px;padding:18px;text-align:center;transition:all 0.3s}
+.sc:hover{background:var(--card2);border-color:var(--border2);transform:translateY(-2px)}
+.sc-num{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--gold);display:block}
+.sc-label{font-size:11px;color:var(--text2);margin-top:3px}
+.sc-label .ar{font-size:10px;color:var(--text3);display:block;margin-top:1px;direction:rtl}
+.shimmer{background:linear-gradient(90deg,var(--text2) 0%,var(--gold3) 50%,var(--text2) 100%);background-size:200% 100%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shimmer 3s infinite}
+
+.sec{padding:0 24px 32px}
+.sec-title{font-family:'Playfair Display',serif;font-size:22px;font-weight:600;margin-bottom:5px}
+.sec-sub{font-size:11px;color:var(--text2);margin-bottom:20px;display:flex;align-items:center;gap:7px}
+.sec-sub::after{content:'';flex:1;height:0.5px;background:var(--border)}
+
+.search-box{background:var(--card);border:0.5px solid var(--border);border-radius:10px;padding:16px;margin-bottom:18px}
+.search-label{font-size:11px;color:var(--text2);margin-bottom:8px;display:flex;align-items:center;justify-content:space-between}
+.search-row{display:flex;gap:8px}
+.search-input{flex:1;background:rgba(255,255,255,0.05);border:0.5px solid var(--border);border-radius:6px;padding:10px 13px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:13px;outline:none;transition:border-color 0.2s}
+.search-input:focus{border-color:var(--gold)}
+.search-input::placeholder{color:var(--text3)}
+.search-btn{background:var(--gold);color:var(--navy);border:none;border-radius:6px;padding:10px 16px;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;transition:all 0.2s}
+.search-btn:hover{background:var(--gold2)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+.tag{background:rgba(196,164,58,0.07);border:0.5px solid var(--border);border-radius:20px;padding:4px 10px;font-size:11px;color:var(--text2);cursor:pointer;transition:all 0.2s}
+.tag:hover,.tag.active{background:rgba(196,164,58,0.14);border-color:var(--border2);color:var(--gold)}
+
+.algo-banner{background:linear-gradient(135deg,rgba(196,164,58,0.06),rgba(196,164,58,0.02));border:0.5px solid var(--border);border-radius:10px;padding:13px 16px;margin-bottom:18px;display:none;align-items:center;gap:11px}
+.algo-banner.show{display:flex;animation:fadeIn 0.3s ease}
+.algo-icon{width:32px;height:32px;background:rgba(196,164,58,0.14);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.algo-text strong{font-size:11px;color:var(--gold);display:block}
+.algo-text span{font-size:10px;color:var(--text2)}
+.algo-progress{width:100px;height:3px;background:rgba(255,255,255,0.06);border-radius:2px;overflow:hidden}
+.algo-bar{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:2px;width:0%;transition:width 1.4s ease}
+
+.c-grid{display:flex;flex-direction:column;gap:10px}
+.c-card{background:var(--card);border:0.5px solid var(--border);border-radius:10px;padding:14px 16px;display:flex;align-items:flex-start;gap:12px;cursor:pointer;transition:all 0.25s;animation:fadeIn 0.4s ease both}
+.c-card:hover{background:var(--card2);border-color:var(--border2);transform:translateX(3px)}
+.c-avatar{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:15px;font-weight:600;flex-shrink:0;position:relative}
+.c-avatar .vbadge{position:absolute;bottom:-2px;right:-2px;width:13px;height:13px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:7px;color:var(--navy)}
+.c-info{flex:1;min-width:0}
+.c-name{font-size:13px;font-weight:500;margin-bottom:2px}
+.c-title{font-size:11px;color:var(--text2);margin-bottom:6px}
+.c-tags{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px}
+.c-tag{background:rgba(196,164,58,0.08);border-radius:3px;padding:1px 6px;font-size:10px;color:var(--gold)}
+.c-meta{display:flex;align-items:center;gap:12px}
+.c-rate{font-size:12px;font-weight:500}
+.c-rate span{color:var(--text2);font-weight:400;font-size:11px}
+.c-stars{font-size:11px;color:var(--gold)}
+.c-match{background:rgba(196,164,58,0.13);border:0.5px solid var(--border2);border-radius:20px;padding:2px 8px;font-size:10px;color:var(--gold);margin-left:auto}
+
+.bk-card{background:var(--card);border:0.5px solid var(--gold);border-radius:13px;padding:22px;max-width:480px;margin:0 auto}
+.bk-header{display:flex;align-items:center;gap:11px;padding-bottom:16px;border-bottom:0.5px solid var(--border);margin-bottom:16px}
+.bk-info h3{font-size:14px;font-weight:500;margin-bottom:2px}
+.bk-info p{font-size:11px;color:var(--text2)}
+.bsec{font-size:11px;color:var(--text2);margin-bottom:7px;display:flex;align-items:center;gap:6px;margin-top:14px}
+.slot-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.slot{background:rgba(255,255,255,0.03);border:0.5px solid var(--border);border-radius:6px;padding:8px;text-align:center;font-size:12px;cursor:pointer;transition:all 0.2s}
+.slot:hover{border-color:var(--border2)}
+.slot.selected{border-color:var(--gold);background:rgba(196,164,58,0.08);color:var(--gold)}
+.slot-date{font-size:9px;color:var(--text3);margin-top:2px}
+.escrow-box{background:rgba(196,164,58,0.04);border:0.5px solid var(--border);border-radius:8px;padding:12px 14px}
+.escrow-row{display:flex;justify-content:space-between;font-size:12px;padding:3px 0}
+.escrow-row .lbl{color:var(--text2)}
+.escrow-row.total{border-top:0.5px solid var(--border);margin-top:6px;padding-top:9px}
+.escrow-row.total .val{color:var(--gold);font-size:13px;font-family:'Playfair Display',serif}
+.escrow-badge{display:inline-flex;align-items:center;gap:5px;background:rgba(196,164,58,0.08);border:0.5px solid var(--border2);border-radius:20px;padding:4px 10px;font-size:10px;color:var(--gold);margin-top:8px}
+.confirm-btn{width:100%;background:var(--gold);color:var(--navy);border:none;border-radius:8px;padding:13px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;cursor:pointer;margin-top:16px;transition:all 0.2s}
+.confirm-btn:hover{background:var(--gold2);transform:translateY(-1px)}
+
+.success-scr{padding:48px 24px;text-align:center}
+.success-icon{width:68px;height:68px;background:rgba(196,164,58,0.13);border:0.5px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;margin:0 auto 22px}
+.success-title{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;margin-bottom:6px}
+.success-title .ar{font-size:17px;color:var(--gold);display:block;direction:rtl;margin-top:3px}
+.success-sub{font-size:13px;color:var(--text2);margin-bottom:24px;line-height:1.7}
+.sc-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;max-width:380px;margin:0 auto 24px;text-align:left}
+.scc{background:var(--card);border:0.5px solid var(--border);border-radius:8px;padding:12px 14px}
+.scc-label{font-size:10px;color:var(--text3);margin-bottom:3px}
+.scc-val{font-size:13px;font-weight:500}
+.escrow-status{background:rgba(196,164,58,0.05);border:0.5px solid var(--border2);border-radius:8px;padding:13px 16px;max-width:380px;margin:0 auto 22px}
+.e-timeline{display:flex;align-items:center;margin-top:9px}
+.e-step{flex:1;text-align:center}
+.e-dot{width:20px;height:20px;border-radius:50%;margin:0 auto 5px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:600}
+.e-dot.done{background:var(--gold);color:var(--navy)}
+.e-dot.active{background:rgba(196,164,58,0.17);border:1.5px solid var(--gold);color:var(--gold)}
+.e-dot.pending{background:rgba(255,255,255,0.04);border:0.5px solid var(--border);color:var(--text3)}
+.e-label{font-size:9px;color:var(--text3)}
+.e-line{flex:none;width:26px;height:0.5px;background:var(--border);margin-bottom:19px}
+.e-line.done{background:var(--gold)}
+
+.back-btn{background:transparent;border:0.5px solid var(--border);border-radius:6px;padding:6px 13px;color:var(--text2);font-family:'DM Sans',sans-serif;font-size:12px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;margin-bottom:18px;transition:all 0.2s}
+.back-btn:hover{border-color:var(--border2);color:var(--text)}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.step{background:var(--card);border:0.5px solid var(--border);border-radius:10px;padding:16px;position:relative;transition:all 0.3s}
+.step:hover{background:var(--card2);border-color:var(--border2);transform:translateY(-2px)}
+.step-num{font-family:'Playfair Display',serif;font-size:30px;font-weight:700;color:rgba(196,164,58,0.15);position:absolute;top:10px;right:13px}
+.step-icon{font-size:20px;margin-bottom:9px}
+.step-title{font-size:12px;font-weight:500;margin-bottom:3px}
+.step-title .ar{font-size:10px;color:var(--gold);direction:rtl;display:block;margin-top:2px}
+.step-desc{font-size:11px;color:var(--text2);line-height:1.6}
+
+.bottom-bar{padding:16px 24px;border-top:0.5px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;background:var(--navy2)}
+.bottom-legal{font-size:10px;color:var(--text3);line-height:1.6}
+
+/* ── LEGAL SECTION ── */
+.legal-section{padding:80px 24px;background:var(--navy2);border-top:0.5px solid var(--border)}
+.legal-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;max-width:960px;margin:48px auto 0}
+.legal-card{background:rgba(255,255,255,0.03);border:0.5px solid var(--border);border-radius:12px;padding:24px;transition:all 0.3s}
+.legal-card:hover{border-color:var(--border2);background:var(--card)}
+.legal-law{font-size:10px;color:var(--gold);margin-bottom:8px;letter-spacing:0.5px}
+.legal-title{font-family:'Playfair Display',serif;font-size:15px;font-weight:600;margin-bottom:8px}
+.legal-desc{font-size:12px;color:var(--text2);line-height:1.7}
+
+/* ── FOOTER ── */
+.site-footer{padding:48px 24px;text-align:center;border-top:0.5px solid var(--border)}
+.footer-brand{font-family:'Playfair Display',serif;font-size:36px;font-weight:700;color:var(--gold)}
+.footer-brand-ar{font-family:'Playfair Display',serif;font-size:20px;color:var(--gold2);direction:rtl;margin-top:4px}
+.footer-tagline{font-family:'Playfair Display',serif;font-size:15px;font-style:italic;color:var(--text3);margin-top:12px}
+.footer-meta{font-size:11px;color:var(--text3);margin-top:24px}
+
+/* ── RESPONSIVE ── */
+@media(max-width:700px){
+  .features-grid,.steps,.stats-band,.sc-cards,.legal-grid{grid-template-columns:1fr}
+  .stat-item{border-right:none;border-bottom:0.5px solid var(--border)}
+  .stats-row{grid-template-columns:1fr}
+  .slot-grid{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ SHOWCASE HERO ══ -->
+<section class="showcase-hero">
+  <div class="hero-tag">🇦🇪 BLW 301 · Business Law Research Project · AUS Spring 2026</div>
+  <div class="hero-brand">Daleel</div>
+  <div class="hero-brand-ar">دليل</div>
+  <div class="hero-tagline">Your guide. Your terms.</div>
+  <p class="hero-sub">UAE's first verified professional services marketplace — credential-checked consultants in law, finance and business, with escrow-protected payments built for the Gulf market.</p>
+  <div class="hero-divider"></div>
+  <div class="scroll-cta">
+    <span>Explore the platform</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- ══ STATS BAND ══ -->
+<div class="stats-band">
+  <div class="stat-item">
+    <span class="stat-num">150+</span>
+    <div class="stat-label">Verified Consultants<span class="stat-sub">مستشار موثق</span></div>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">AED 380</span>
+    <div class="stat-label">Average Session Price<span class="stat-sub">متوسط سعر الجلسة</span></div>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">100%</span>
+    <div class="stat-label">Escrow Protected<span class="stat-sub">محمي بالضمان</span></div>
+  </div>
+</div>
+
+<!-- ══ FEATURES ══ -->
+<section class="features-section">
+  <div class="section-header">
+    <div class="section-label">What makes Daleel different</div>
+    <h2 class="section-title">Three things no other UAE platform does</h2>
+    <p class="section-sub">Every feature is grounded in a specific legal obligation or protection under UAE and international law.</p>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-num">01</div>
+      <span class="feature-icon">✦</span>
+      <div class="feature-title">Verification before visibility</div>
+      <span class="feature-title-ar">التحقق قبل الظهور</span>
+      <p class="feature-desc">Every consultant credential-checked before their profile goes live. No self-declaration. No unverified listings. The verification process is the product.</p>
+      <div class="feature-law">Federal Law No. 23 of 1991 on the Legal Profession · SCA regulations for financial advisors</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-num">02</div>
+      <span class="feature-icon">⬡</span>
+      <div class="feature-title">Proprietary matching algorithm</div>
+      <span class="feature-title-ar">خوارزمية المطابقة الخاصة</span>
+      <p class="feature-desc">Ranks consultants by specialty, jurisdiction, language preference, availability and price. Not by who paid for placement. Built and owned exclusively by Daleel LLC.</p>
+      <div class="feature-law">Trade secret protection · TRIPS Article 39 · Federal Law No. 11 of 2008 (IT Crimes Act)</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-num">03</div>
+      <span class="feature-icon">◈</span>
+      <div class="feature-title">Escrow payment protection</div>
+      <span class="feature-title-ar">حماية الدفع بالضمان</span>
+      <p class="feature-desc">Funds held from booking to session completion. Released only on confirmation. Every transaction timestamped — the legal record for every service agreement formed.</p>
+      <div class="feature-law">Contract formation documentation · DIFC-LCIA arbitration · AML Federal Decree-Law No. 20 of 2018</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ LIVE DEMO ══ -->
+<section class="demo-section">
+  <div class="section-header" style="margin-bottom:32px">
+    <div class="section-label">Interactive demo</div>
+    <h2 class="section-title">Try the platform</h2>
+    <p class="section-sub">Click "Find a Consultant," describe your problem, and watch the matching algorithm run.</p>
+  </div>
+
+  <div class="demo-frame">
+    <div class="demo-topbar">
+      <div class="demo-dots">
+        <div class="demo-dot" style="background:#ff5f57"></div>
+        <div class="demo-dot" style="background:#ffbd2e"></div>
+        <div class="demo-dot" style="background:#28ca41"></div>
+      </div>
+      <div class="demo-url">daleel.ae · Live Demo</div>
+    </div>
+    <div class="demo-inner">
+
+      <!-- NAV -->
+      <div class="nav">
+        <div class="logo">
+          <div class="logo-mark">د</div>
+          <div style="display:flex;flex-direction:column;line-height:1;gap:2px">
+            <span class="logo-en">Daleel</span>
+            <span class="logo-ar">دليل</span>
+          </div>
+        </div>
+        <div class="nav-pill"><div class="nav-dot"></div> Platform Demo</div>
+      </div>
+
+      <!-- SCREEN: HOME -->
+      <div id="s-home" class="screen active">
+        <div class="app-hero">
+          <div class="app-tag">🇦🇪 UAE Verified Professional Marketplace · سوق المحترفين الموثق</div>
+          <h1 class="app-title">Your guide.<br><span>Your terms.</span></h1>
+          <p class="app-sub">Verified legal, financial and business consultants. Built for the Gulf.<span class="ar">مستشارون موثقون في القانون والمال والأعمال</span></p>
+          <div class="app-btns">
+            <button class="btn-p" onclick="goTo('s-search')">Find a Consultant · ابحث</button>
+            <button class="btn-s" onclick="goTo('s-how')">How It Works · كيف يعمل</button>
+          </div>
+        </div>
+        <div class="stats-row">
+          <div class="sc"><span class="sc-num shimmer">150+</span><div class="sc-label">Verified Consultants<span class="ar">مستشار موثق</span></div></div>
+          <div class="sc"><span class="sc-num shimmer">AED 380</span><div class="sc-label">Avg Session<span class="ar">متوسط الجلسة</span></div></div>
+          <div class="sc"><span class="sc-num shimmer">100%</span><div class="sc-label">Escrow Protected<span class="ar">محمي</span></div></div>
+        </div>
+        <div class="sec">
+          <div class="sec-title">What makes us different</div>
+          <div class="sec-sub">Three things no other UAE platform does</div>
+          <div class="steps">
+            <div class="step"><div class="step-num">01</div><div class="step-icon">✦</div><div class="step-title">Verified credentials<span class="ar">أوراق موثقة</span></div><div class="step-desc">Every consultant credential-checked before going live.</div></div>
+            <div class="step"><div class="step-num">02</div><div class="step-icon">⬡</div><div class="step-title">Smart matching<span class="ar">مطابقة ذكية</span></div><div class="step-desc">Proprietary algorithm ranks by specialty, language, availability.</div></div>
+            <div class="step"><div class="step-num">03</div><div class="step-icon">◈</div><div class="step-title">Escrow payments<span class="ar">دفع بالضمان</span></div><div class="step-desc">Funds released only on session completion and confirmation.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCREEN: SEARCH -->
+      <div id="s-search" class="screen">
+        <div style="padding:20px 24px 0">
+          <button class="back-btn" onclick="goTo('s-home')">← Back</button>
+          <div class="sec-title">Find your consultant · ابحث عن مستشارك</div>
+          <div class="sec-sub">Describe your situation — algorithm matches you</div>
+        </div>
+        <div class="sec">
+          <div class="search-box">
+            <div class="search-label"><span>What do you need help with?</span><span style="color:var(--text3);direction:rtl;font-size:10px">بماذا تحتاج المساعدة؟</span></div>
+            <div class="search-row">
+              <input class="search-input" id="sInput" type="text" placeholder="e.g. Review my employment contract...">
+              <button class="search-btn" onclick="runSearch()">Match Me</button>
+            </div>
+            <div class="tags">
+              <div class="tag" onclick="setS(this,'Contract review')">Contract review</div>
+              <div class="tag" onclick="setS(this,'UAE company registration')">Company setup</div>
+              <div class="tag" onclick="setS(this,'Investment advisory')">Investment advice</div>
+              <div class="tag" onclick="setS(this,'IP protection')">IP protection</div>
+              <div class="tag" onclick="setS(this,'Employment dispute')">Employment dispute</div>
+            </div>
+          </div>
+          <div class="algo-banner" id="algoBanner">
+            <div class="algo-icon">⬡</div>
+            <div class="algo-text"><strong>Algorithm running · الخوارزمية تعمل</strong><span>Analysing specialty, jurisdiction, availability...</span></div>
+            <div class="algo-progress"><div class="algo-bar" id="algoBar"></div></div>
+          </div>
+          <div class="c-grid" id="cGrid"></div>
+        </div>
+      </div>
+
+      <!-- SCREEN: BOOKING -->
+      <div id="s-booking" class="screen">
+        <div style="padding:20px 24px 0"><button class="back-btn" onclick="goTo('s-search')">← Back to results</button></div>
+        <div style="padding:0 24px 32px"><div class="bk-card" id="bkCard"></div></div>
+      </div>
+
+      <!-- SCREEN: CONFIRM -->
+      <div id="s-confirm" class="screen">
+        <div class="success-scr">
+          <div class="success-icon">✦</div>
+          <div class="success-title">Session Confirmed<span class="ar">تم تأكيد الجلسة</span></div>
+          <p class="success-sub">Your session is booked and payment secured in escrow.<br>يتم الاحتفاظ بمدفوعاتك بأمان حتى اكتمال الجلسة.</p>
+          <div class="sc-cards" id="scCards"></div>
+          <div class="escrow-status">
+            <div style="font-size:11px;color:var(--text2);margin-bottom:9px">Payment escrow status</div>
+            <div class="e-timeline">
+              <div class="e-step"><div class="e-dot done">✓</div><div class="e-label">Booked</div></div>
+              <div class="e-line done"></div>
+              <div class="e-step"><div class="e-dot done">✓</div><div class="e-label">Escrow</div></div>
+              <div class="e-line"></div>
+              <div class="e-step"><div class="e-dot active">●</div><div class="e-label">Session</div></div>
+              <div class="e-line"></div>
+              <div class="e-step"><div class="e-dot pending">○</div><div class="e-label">Release</div></div>
+            </div>
+          </div>
+          <button class="btn-p" onclick="goTo('s-home')">Return to Daleel</button>
+        </div>
+      </div>
+
+      <!-- SCREEN: HOW -->
+      <div id="s-how" class="screen">
+        <div style="padding:20px 24px 0">
+          <button class="back-btn" onclick="goTo('s-home')">← Back</button>
+          <div class="sec-title">How Daleel works</div>
+          <div class="sec-sub">From problem to verified expert in four steps</div>
+        </div>
+        <div class="sec">
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div class="step" style="display:flex;align-items:flex-start;gap:12px;padding:14px 16px"><div style="font-size:22px;flex-shrink:0">🔍</div><div><div class="step-title" style="font-size:13px">Describe your problem<span class="ar">صف مشكلتك</span></div><div class="step-desc">In Arabic or English. Law, finance, or business — anything in scope.</div></div><div class="step-num" style="position:static;font-size:22px;flex-shrink:0">01</div></div>
+            <div class="step" style="display:flex;align-items:flex-start;gap:12px;padding:14px 16px"><div style="font-size:22px;flex-shrink:0">⬡</div><div><div class="step-title" style="font-size:13px">Algorithm matches you<span class="ar">الخوارزمية تطابقك</span></div><div class="step-desc">Proprietary system ranks verified consultants by specialty, language, availability and price.</div></div><div class="step-num" style="position:static;font-size:22px;flex-shrink:0">02</div></div>
+            <div class="step" style="display:flex;align-items:flex-start;gap:12px;padding:14px 16px"><div style="font-size:22px;flex-shrink:0">◈</div><div><div class="step-title" style="font-size:13px">Book with escrow protection<span class="ar">احجز مع حماية الضمان</span></div><div class="step-desc">Funds held until session completes. Every transaction timestamped and legally documented.</div></div><div class="step-num" style="position:static;font-size:22px;flex-shrink:0">03</div></div>
+            <div class="step" style="display:flex;align-items:flex-start;gap:12px;padding:14px 16px"><div style="font-size:22px;flex-shrink:0">✦</div><div><div class="step-title" style="font-size:13px">Session and follow-up<span class="ar">الجلسة والمتابعة</span></div><div class="step-desc">Integrated video session. Notes and documents stored in your record. Rate and review after.</div></div><div class="step-num" style="position:static;font-size:22px;flex-shrink:0">04</div></div>
+          </div>
+          <div style="margin-top:22px;text-align:center"><button class="btn-p" onclick="goTo('s-search')">Start now · ابدأ الآن</button></div>
+        </div>
+      </div>
+
+      <div class="bottom-bar">
+        <div class="bottom-legal">Dubai Internet City Free Zone · DIC · منطقة دبي للإنترنت</div>
+        <div style="font-size:10px;color:var(--text3)">BLW 301 · AUS · Spring 2026</div>
+      </div>
+
+    </div><!-- end demo-inner -->
+  </div><!-- end demo-frame -->
+</section>
+
+<!-- ══ LEGAL FRAMEWORK ══ -->
+<section class="legal-section">
+  <div style="max-width:960px;margin:0 auto">
+    <div class="section-header">
+      <div class="section-label">Legal framework</div>
+      <h2 class="section-title">Built on solid legal foundations</h2>
+      <p class="section-sub">Every operational decision in Daleel corresponds to a specific legal instrument under UAE law.</p>
+    </div>
+    <div class="legal-grid">
+      <div class="legal-card">
+        <div class="legal-law">Federal Decree-Law No. 32 of 2021</div>
+        <div class="legal-title">Dubai Internet City Free Zone LLC</div>
+        <p class="legal-desc">100% founder-owned. Independent legal personality upon registration. Liability limited to company assets. DIFC-LCIA arbitration elected as dispute resolution mechanism.</p>
+      </div>
+      <div class="legal-card">
+        <div class="legal-law">Article 296 · Federal Law No. 5 of 1985 (UAE Civil Code)</div>
+        <div class="legal-title">Platform liability and duty of care</div>
+        <p class="legal-desc">By choosing to verify consultants, Daleel assumes a duty of care. Any clause excluding liability for the platform's own negligent verification decision is void under Article 296.</p>
+      </div>
+      <div class="legal-card">
+        <div class="legal-law">Federal Decree-Law No. 45 of 2021 (PDPL)</div>
+        <div class="legal-title">Data protection compliance</div>
+        <p class="legal-desc">72-hour breach notification to UAE Data Office. Data subject notification without undue delay where serious harm likely. Penalties up to AED 5 million for non-compliance.</p>
+      </div>
+      <div class="legal-card">
+        <div class="legal-law">TRIPS Article 39 · Federal Law No. 11 of 2008</div>
+        <div class="legal-title">Matching algorithm as trade secret</div>
+        <p class="legal-desc">Three conditions satisfied continuously: secret, commercial value because of secrecy, actively maintained. NDA framework, restricted access, and IP assignment clause in founding agreement.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer class="site-footer">
+  <div class="footer-brand">Daleel</div>
+  <div class="footer-brand-ar">دليل</div>
+  <div class="footer-tagline">Your guide. Your terms.</div>
+  <div class="footer-meta">
+    BLW 301 · Business Law Research Project · Spring 2026<br>
+    Faisal Kharoub · Ahmad Abu Touk · Ahmad Chakif · Abdullah<br>
+    American University of Sharjah · Dr. Hania Hammoud
+  </div>
+</footer>
+
+<script>
+const consultants=[
+  {name:"Sarah Al-Rashidi",title:"Legal Consultant · مستشارة قانونية",field:"Law",spec:["Contract Law","Employment Law","UAE Commercial Law"],rate:"AED 420",stars:"★★★★★",reviews:"47 reviews",match:"98% match",color:"#1a5ab4",bg:"rgba(26,90,180,0.14)",initials:"SR"},
+  {name:"Khalid Al-Mansouri",title:"Financial Advisor · مستشار مالي",field:"Finance",spec:["Investment Strategy","Corporate Finance","SCA Compliance"],rate:"AED 380",stars:"★★★★★",reviews:"62 reviews",match:"95% match",color:"#1a8c3c",bg:"rgba(26,140,60,0.14)",initials:"KM"},
+  {name:"Priya Nair",title:"Business Consultant · مستشارة أعمال",field:"Business",spec:["UAE Company Setup","Free Zone Registration","SME Strategy"],rate:"AED 340",stars:"★★★★☆",reviews:"38 reviews",match:"91% match",color:"#b41a5a",bg:"rgba(180,26,90,0.14)",initials:"PN"},
+];
+let selC=null,selSlot=null;
+function goTo(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');}
+function setS(el,txt){document.getElementById('sInput').value=txt;document.querySelectorAll('.tag').forEach(t=>t.classList.remove('active'));el.classList.add('active');}
+function runSearch(){
+  const q=document.getElementById('sInput').value;
+  if(!q.trim())return;
+  const banner=document.getElementById('algoBanner');
+  const grid=document.getElementById('cGrid');
+  banner.classList.add('show');
+  grid.innerHTML='';
+  const bar=document.getElementById('algoBar');
+  bar.style.width='0%';
+  setTimeout(()=>{bar.style.width='100%'},80);
+  setTimeout(()=>{
+    banner.classList.remove('show');
+    consultants.forEach((c,i)=>{
+      const el=document.createElement('div');
+      el.className='c-card';
+      el.style.animationDelay=(i*0.1)+'s';
+      el.innerHTML=`<div class="c-avatar" style="background:${c.bg};color:${c.color}">${c.initials}<div class="vbadge">✓</div></div>
+      <div class="c-info">
+        <div class="c-name">${c.name}</div>
+        <div class="c-title">${c.title}</div>
+        <div class="c-tags">${c.spec.map(s=>`<span class="c-tag">${s}</span>`).join('')}</div>
+        <div class="c-meta">
+          <span class="c-rate">${c.rate}<span>/session</span></span>
+          <span class="c-stars">${c.stars}</span>
+          <span style="font-size:10px;color:var(--text3)">${c.reviews}</span>
+          <span class="c-match">${c.match}</span>
+        </div>
+      </div>`;
+      el.onclick=()=>openBooking(c);
+      grid.appendChild(el);
+    });
+  },1700);
+}
+function openBooking(c){
+  selC=c;selSlot=null;
+  const slots=[{t:"9:00 AM",d:"Mon 13 May"},{t:"2:00 PM",d:"Mon 13 May"},{t:"11:00 AM",d:"Tue 14 May"},{t:"4:00 PM",d:"Tue 14 May"},{t:"10:00 AM",d:"Wed 15 May"},{t:"3:00 PM",d:"Wed 15 May"}];
+  document.getElementById('bkCard').innerHTML=`
+    <div class="bk-header">
+      <div class="c-avatar" style="background:${c.bg};color:${c.color};width:44px;height:44px;font-size:16px">${c.initials}</div>
+      <div class="bk-info"><h3>${c.name} <span style="font-size:10px;background:rgba(196,164,58,0.13);border-radius:3px;padding:2px 6px;color:var(--gold);font-weight:400">✓ Verified</span></h3><p>${c.title} · ${c.field}</p></div>
+    </div>
+    <div class="bsec">Select a time slot <span style="direction:rtl;font-size:10px">اختر موعدًا</span></div>
+    <div class="slot-grid">${slots.map((s,i)=>`<div class="slot" id="sl${i}" onclick="selSlotFn(${i},'${s.t} ${s.d}')">${s.t}<div class="slot-date">${s.d}</div></div>`).join('')}</div>
+    <div class="bsec">Payment <span style="direction:rtl;font-size:10px">الدفع</span></div>
+    <div class="escrow-box">
+      <div class="escrow-row"><span class="lbl">Session fee</span><span class="val">${c.rate}</span></div>
+      <div class="escrow-row"><span class="lbl">Platform fee (18%)</span><span class="val" style="color:var(--text2);font-size:11px">Included</span></div>
+      <div class="escrow-row total"><span class="lbl" style="font-weight:500">Total charged now</span><span class="val">${c.rate}</span></div>
+      <div class="escrow-badge">◈ Held in escrow until session completes · محمي</div>
+    </div>
+    <button class="confirm-btn" onclick="confirmBooking()">Confirm and Pay Securely · أكد وادفع</button>`;
+  goTo('s-booking');
+}
+function selSlotFn(i,val){selSlot=val;document.querySelectorAll('.slot').forEach(s=>s.classList.remove('selected'));document.getElementById('sl'+i).classList.add('selected');}
+function confirmBooking(){
+  if(!selSlot){selSlotFn(0,'9:00 AM Mon 13 May');return;}
+  const c=selC;
+  document.getElementById('scCards').innerHTML=`
+    <div class="scc"><div class="scc-label">Consultant</div><div class="scc-val">${c.name}</div></div>
+    <div class="scc"><div class="scc-label">Session time</div><div class="scc-val">${selSlot}</div></div>
+    <div class="scc"><div class="scc-label">Amount secured</div><div class="scc-val" style="color:var(--gold)">${c.rate}</div></div>
+    <div class="scc"><div class="scc-label">Reference</div><div class="scc-val">DL-${Math.floor(Math.random()*90000)+10000}</div></div>`;
+  goTo('s-confirm');
+}
+</script>
+</body>
+</html>
